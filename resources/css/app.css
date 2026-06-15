@@ -1,0 +1,91 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --crystal-glow:rgba(180,160,220,.12);
+  --crystal-edge:rgba(200,190,230,.25);
+  --crystal-core:rgba(220,210,240,.06);
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:'Inter',sans-serif;color:#e8e4f0;background:#0a0a10;overflow-x:hidden;min-height:100vh;margin:0;padding:0}
+
+/* ── BACKGROUND ── */
+.bg-layer{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg-gradient{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(160,140,200,.04) 0%,transparent 55%),radial-gradient(ellipse at 50% 70%,rgba(140,160,200,.03) 0%,transparent 45%)}
+.bg-texture{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.014;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.bg-particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg-particle{position:absolute;width:1px;height:1px;border-radius:50%;background:rgba(200,200,220,.3);animation:particleDrift 14s ease-in-out infinite}
+.bg-particle:nth-child(1){top:20%;left:30%;animation-delay:0s}
+.bg-particle:nth-child(2){top:55%;left:70%;animation-delay:-4s;width:2px;height:2px}
+.bg-particle:nth-child(3){top:35%;left:25%;animation-delay:-8s}
+.bg-particle:nth-child(4){top:65%;left:35%;animation-delay:-11s;width:2px;height:2px}
+@keyframes particleDrift{0%,100%{opacity:.2;transform:translate(0,0)}50%{opacity:.6;transform:translate(20px,-15px)}}
+
+/* ── NAVBAR ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 32px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:22px;color:rgba(255,255,255,.8);font-weight:400;letter-spacing:-.3px;text-decoration:none;cursor:pointer}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-link{font-size:12.5px;font-weight:400;color:rgba(255,255,255,.45);text-decoration:none;letter-spacing:.03em;transition:color .3s}
+.nav-link:hover{color:rgba(255,255,255,.75)}
+.nav-link.primary{color:rgba(255,255,255,.75);font-weight:500}
+@media(max-width:640px){.nav{padding:16px 18px}.nav-link{font-size:11px;gap:16px}}
+
+/* ── MAIN STAGE ── */
+.main-stage{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 60px}
+
+/* ── CRYSTAL ── */
+.crystal-container{position:relative;width:120px;height:140px;margin-bottom:48px}
+.crystal{position:absolute;inset:0;transition:all .6s cubic-bezier(.22,1,.36,1)}
+
+.crystal-face{position:absolute;transition:all .6s cubic-bezier(.22,1,.36,1)}
+.cf-center{top:15px;left:15px;right:15px;bottom:30px;background:linear-gradient(180deg,var(--crystal-core),transparent 60%);border-radius:4px;border:1px solid var(--crystal-edge);backdrop-filter:blur(4px)}
+.cf-left{top:30px;left:5px;width:45px;bottom:40px;background:linear-gradient(200deg,var(--crystal-core),transparent 70%);border-radius:3px;border:1px solid rgba(200,190,230,.12);transform:skewY(8deg)}
+.cf-right{top:30px;right:5px;width:45px;bottom:40px;background:linear-gradient(160deg,var(--crystal-core),transparent 70%);border-radius:3px;border:1px solid rgba(200,190,230,.12);transform:skewY(-8deg)}
+.cf-top{top:5px;left:20px;right:20px;height:35px;background:linear-gradient(180deg,rgba(220,210,250,.1),transparent);border-radius:3px 3px 0 0;border:1px solid rgba(200,190,230,.18);border-bottom:none}
+
+.crystal-light{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:30px;height:40px;background:radial-gradient(ellipse,rgba(220,210,250,.25) 0%,transparent 70%);border-radius:50%;transition:all .6s cubic-bezier(.22,1,.36,1)}
+.crystal-halo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;height:180px;background:radial-gradient(circle,rgba(180,160,220,.07) 0%,transparent 60%);border-radius:50%;pointer-events:none;transition:all .6s cubic-bezier(.22,1,.36,1)}
+
+/* Focus states */
+.email-focused .crystal-light{width:38px;height:48px;background:radial-gradient(ellipse,rgba(220,210,250,.35) 0%,transparent 70%)}
+.email-focused .crystal-halo{width:200px;height:200px;background:radial-gradient(circle,rgba(180,160,220,.1) 0%,transparent 60%)}
+
+.password-focused .crystal-light{width:34px;height:44px;background:radial-gradient(ellipse,rgba(200,210,240,.3) 0%,transparent 70%);animation:crystalPulse 3s ease-in-out infinite}
+.password-focused .crystal-halo{width:195px;height:195px}
+@keyframes crystalPulse{0%,100%{opacity:.7}50%{opacity:1}}
+
+.form-valid .crystal-light{width:44px;height:56px;background:radial-gradient(ellipse,rgba(230,220,255,.4) 0%,transparent 70%)}
+.form-valid .crystal-halo{width:220px;height:220px;background:radial-gradient(circle,rgba(180,160,220,.14) 0%,transparent 60%)}
+.form-valid .cf-center{border-color:rgba(200,190,240,.4)}
+
+/* ── TEXT ── */
+.text-area{text-align:center;margin-bottom:36px}
+.text-area h1{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.5vw,46px);font-weight:300;color:#fff;letter-spacing:-.5px;margin-bottom:10px}
+.text-area p{font-size:14px;color:rgba(255,255,255,.28);max-width:360px;line-height:1.6}
+
+/* ── FORM ── */
+.form-area{width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px}
+.form-field{position:relative}
+.form-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.22);font-weight:500;margin-bottom:6px;display:block}
+.form-input{width:100%;padding:15px 18px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:12px;color:#fff;font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:all .4s cubic-bezier(.22,1,.36,1)}
+.form-input:focus{border-color:rgba(180,160,220,.3);background:rgba(255,255,255,.04);box-shadow:0 0 24px rgba(180,160,220,.06)}
+.form-input::placeholder{color:rgba(255,255,255,.1)}
+.form-submit{width:100%;padding:15px;background:rgba(255,255,255,.9);color:#0a0a10;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:.02em;transition:all .35s cubic-bezier(.22,1,.36,1);margin-top:4px}
+.form-submit:hover{background:#fff;transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.form-submit:active{transform:scale(.98)}
+.form-links{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.form-link{font-size:11.5px;color:rgba(255,255,255,.25);text-decoration:none;transition:color .3s;letter-spacing:.02em}
+.form-link:hover{color:rgba(255,255,255,.5)}
+
+@media(max-width:640px){
+  .main-stage{padding:80px 16px 48px}
+  .crystal-container{width:100px;height:118px;margin-bottom:36px}
+  .crystal-halo{width:140px;height:140px}
+}
+@media(max-height:700px){
+  .main-stage{padding:70px 20px 32px}
+  .crystal-container{margin-bottom:28px}
+  .text-area{margin-bottom:24px}
+}
+
+/* Inertia progress accent */
+:root { --accent: #aa3bff; }
